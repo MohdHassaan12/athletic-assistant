@@ -60,7 +60,22 @@ The system automatically persists your fitness data:
 1. **`logs/fitness_sessions.log`**: A CSV file containing every session's metrics (Timestamp, BMI, BMR, Stamina, XR Mode).
 2. **`logs/xr_telemetry.log`**: A trace of all calls to the XR abstraction layer (viewable in real-time if `make xr` was used).
 
-You can view your history within the app by selecting the **`[h] Session History`** option in the main menu.
+3. **`logs/workout_sessions.log`**: AI Form Coach workouts (exercise, reps, partial reps, form score, duration, estimated kcal, main form issue). These are written by the web dashboard.
+
+You can view your history within the app by selecting the **`[h] Session History`** option in the main menu, and AI workouts with **`[v] AI Form Coach Workouts`**.
+
+---
+
+## 🤖 AI Form Coach (computer vision)
+
+```bash
+cd dashboard
+npm install
+npm run dev
+# open http://localhost:3000/workout and allow camera access
+```
+
+Pick Squat, Push-up or Bicep Curl and press **Start**. See [AI_FORM_COACH.md](AI_FORM_COACH.md) for how it works and [DEMO.md](DEMO.md) for a presentation walkthrough.
 
 ---
 

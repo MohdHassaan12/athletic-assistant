@@ -13,6 +13,7 @@
 
 #define SESSION_LOG_PATH  "logs/fitness_sessions.log"
 #define XR_TELEMETRY_PATH "logs/xr_telemetry.log"
+#define WORKOUT_LOG_PATH  "logs/workout_sessions.log"  /* written by the AI form coach */
 #define MAX_HISTORY_ROWS  20   /* rows shown in the history viewer */
 
 /* ── Session record written to log ───────────────────────────────── */
@@ -36,6 +37,13 @@ void logger_record_session(const SessionRecord *rec);
 
 /** Pretty-print the last MAX_HISTORY_ROWS sessions to stdout. */
 void logger_print_history(void);
+
+/**
+ * Print AI form-coach workouts (computer-vision rep counting) recorded by
+ * the web dashboard in WORKOUT_LOG_PATH, plus a coaching tip for the
+ * next set based on the most recent one.
+ */
+void logger_print_workouts(void);
 
 /** Fill timestamp field with current local time (ISO-8601). */
 void logger_timestamp(char *buf, int buf_size);

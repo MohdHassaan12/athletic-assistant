@@ -112,3 +112,103 @@ void logger_print_history(void)
     }
     printf("  └──────────────────┴────────────┴───────┴────────┴───────┴──────────┘\n");
 }
+
+/* ─────────────────────────────────────────────────────────────────
+   AI form-coach workouts (written by dashboard/ → /workout page)
+   CSV: timestamp,user_name,exercise,reps,partial_reps,form_score,
+        duration_s,calories,top_issue
+   ───────────────────────────────────────────────────────────────── */
+
+typedef struct {
+    char  ts[32];
+    char  name[50];
+    char  exercise[16];
+    int   reps;
+    int   partial;
+    float form;
+    float duration;
+    float kcal;
+    char  issue[128];
+} WorkoutRow;
+
+static const char *exercise_label(const char *id)
+{
+    if (strcmp(id, "squat")  == 0) return "Squat";
+    if (strcmp(id, "pushup") == 0) return "Push-up";
+    if (strcmp(id, "curl")   == 0) return "Bicep Curl";
+    return id;
+}
+
+void logger_print_workouts(void)
+{
+    FILE *fp = fopen(WORKOUT_LOG_PATH, "r");
+    if (!fp) {
+        printf("  " YELLOW "No AI workouts yet." RESET "\n\n");
+        printf("  Start one from the web dashboard:\n");
+        printf("    " CYAN "cd dashboard && npm run dev" RESET "   then open " CYAN "http://localhost:3000/workout" RESET "\n");
+        printf("  Your webcam + a pose-estimation model will count reps and score your form.\n");
+        return;
+    }
+
+    WorkoutRow rows[MAX_HISTORY_ROWS];
+    int  count = 0, total = 0, total_reps = 0;
+    float total_kcal = 0.0f;
+    char line[512];
+
+    fgets(line, sizeof(line), fp);                 /* skip header */
+    while (fgets(line, sizeof(line), fp)) {
+        WorkoutRow r;
+        memset(&r, 0, sizeof(r));
+        if (sscanf(line, "%31[^,],%49[^,],%15[^,],%d,%d,%f,%f,%f,%127[^\r\n]",
+                   r.ts, r.name, r.exercise, &r.reps, &r.partial,
+                   &r.form, &r.duration, &r.kcal, r.issue) < 8)
+            continue;
+        total++;
+        total_reps += r.reps;
+        total_kcal += r.kcal;
+        /* keep the most recent MAX_HISTORY_ROWS in a ring buffer */
+        rows[count % MAX_HISTORY_ROWS] = r;
+        count++;
+    }
+    fclose(fp);
+
+    if (total == 0) {
+        printf("  " YELLOW "The AI workout log is empty." RESET "\n");
+        return;
+    }
+
+    int shown = count < 10 ? count : 10;
+    printf("\n  ┌──────────────────────────────────────────────────────────────────┐\n");
+    printf("  │           " BOLD UNDERLINE "AI FORM COACH — COMPUTER-VISION WORKOUTS" RESET "               │\n");
+    printf("  ├──────────────────┬────────────┬──────┬─────────┬───────┬─────────┤\n");
+    printf("  │ %-16s │ %-10s │ %4s │ %7s │ %5s │ %7s │\n",
+           "Timestamp", "Exercise", "Reps", "Partial", "Form", "kcal");
+    printf("  ├──────────────────┼────────────┼──────┼─────────┼───────┼─────────┤\n");
+    for (int i = count - shown; i < count; i++) {
+        const WorkoutRow *r = &rows[i % MAX_HISTORY_ROWS];
+        char short_ts[17];
+        strncpy(short_ts, r->ts, 16); short_ts[16] = '\0';
+        const char *col = r->form >= 80 ? GREEN : (r->form >= 60 ? YELLOW : RED);
+        printf("  │ %-16s │ %-10s │ " CYAN "%4d" RESET " │ %7d │ %s%5.0f" RESET " │ %7.1f │\n",
+               short_ts, exercise_label(r->exercise), r->reps, r->partial, col, r->form, r->kcal);
+    }
+    printf("  └──────────────────┴────────────┴──────┴─────────┴───────┴─────────┘\n");
+    printf("  Total: " BOLD "%d" RESET " sets  •  " BOLD "%d" RESET " full reps  •  ~" BOLD "%.0f" RESET " kcal\n\n",
+           total, total_reps, total_kcal);
+
+    /* ── Coaching tip from the most recent set ──────────────────── */
+    const WorkoutRow *last = &rows[(count - 1) % MAX_HISTORY_ROWS];
+    printf("  " BOLD "Coach's tip for your next %s set:" RESET "\n  ", exercise_label(last->exercise));
+    if (last->form < 70) {
+        printf("Form score was %.0f/100. Main issue: " YELLOW "%s" RESET ".\n"
+               "  Drop the reps by a third and slow down until the score is above 80.\n",
+               last->form, last->issue);
+    } else if (last->partial * 3 > last->reps) {
+        printf("%d of %d reps were partial. Work on full range of motion before adding reps.\n",
+               last->partial, last->reps + last->partial);
+    } else {
+        int target = last->reps + (last->reps < 10 ? 2 : 3);
+        printf("Solid set (%.0f/100). Progress to " GREEN "%d reps" RESET " next time.\n",
+               last->form, target);
+    }
+}

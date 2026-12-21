@@ -61,6 +61,7 @@ static void print_menu(const UserProfile *user)
     printf("  │  " CYAN "[s]" RESET " Stamina & VO₂ Max Test                         │\n");
     printf("  │  " CYAN "[d]" RESET " Personalised Diet Plan                         │\n");
     printf("  │  " CYAN "[e]" RESET " Exercise & Weekly Schedule                     │\n");
+    printf("  │  " CYAN "[v]" RESET " AI Form Coach Workouts (computer vision)       │\n");
     printf("  │  " CYAN "[h]" RESET " Session History                                │\n");
     printf("  │  " RED  "[q]" RESET " Save & Quit                                    │\n");
     printf("  └─────────────────────────────────────────────────────┘\n");
@@ -207,6 +208,11 @@ int main(void)
                 display_exercise_plan(&user);
                 break;
 
+            case 'v':
+                printf("\n");
+                logger_print_workouts();
+                break;
+
             case 'h':
                 printf("\n");
                 logger_print_history();
@@ -223,7 +229,7 @@ int main(void)
                 continue;
 
             default:
-                printf(RED "\n  [!] Unknown option. Use b/w/s/d/e/h/q.\n" RESET);
+                printf(RED "\n  [!] Unknown option. Use b/w/s/d/e/v/h/q.\n" RESET);
                 break;
         }
 

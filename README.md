@@ -21,6 +21,8 @@
 
 **Athletic Assistant XR** is more than a fitness tracker; it is a modular automation system built in **C**. It features a robust core for health metrics, a dynamic diet planning engine, and a dedicated **XR Abstraction Layer** designed for future integration with spatial computing platforms (OpenXR/WebXR).
 
+**New: AI Form Coach.** A webcam plus a deep-learning pose-estimation model (MediaPipe Pose Landmarker) count your reps, score your form and coach you by voice, with an augmented-reality HUD drawn over the live video. Everything runs locally in the browser. See [docs/AI_FORM_COACH.md](docs/AI_FORM_COACH.md).
+
 ---
 
 ## 🧩 Architectural Design
@@ -32,6 +34,10 @@ graph TD
     B --> D[XR Abstraction Layer]
     C --> E[(Session Logs / CSV)]
     D --> F[XR Telemetry / Stubs]
+    W[Webcam] --> G[Pose Landmarker DL model]
+    G --> H[AI Form Coach + AR HUD]
+    H --> E
+    E --> I[Web Command Center]
     
     subgraph Core Engine
         B1[BMI/BMR]
@@ -48,6 +54,8 @@ graph TD
 
 | Feature | Description |
 |---------|------------|
+| 🤖 **AI Form Coach** | Computer-vision rep counting and form scoring for squats, push-ups and curls, from any webcam. |
+| 🕶️ **AR Workout HUD** | Live skeleton, joint-angle ring, depth gauge and rep panel overlaid on the camera feed, plus voice coaching. |
 | 🕶️ **XR Abstraction** | Architected with `xr_interface.h` for future AR/VR workout overlays. |
 | 📊 **Session Persistence** | Automatic CSV logging of every session for long-term progress tracking. |
 | 🧮 **Visual Metrics** | Real-time ASCII gauges for BMI and Stamina zones. |
@@ -91,9 +99,13 @@ make run
 Launch the premium visual dashboard to track your trends:
 ```bash
 cd dashboard
+npm install       # first time only; also downloads the AI pose model
 npm run dev
-# Open http://localhost:3000
+# Open http://localhost:3000            → dashboard
+# Open http://localhost:3000/workout    → AI Form Coach (allow camera access)
 ```
+
+The C app's **`[v]`** menu option shows the workouts recorded by the AI Form Coach, with a tip for your next set.
 
 ---
 
@@ -101,6 +113,8 @@ npm run dev
 
 - 📖 [User Manual & Build Guide](docs/USAGE.md)
 - 📐 [Scientific Algorithm Reference](docs/ALGORITHMS.md)
+- 🤖 [AI Form Coach: computer vision and AR](docs/AI_FORM_COACH.md)
+- 🎬 [Demo Guide](docs/DEMO.md)
 - 📦 [Original Project Specification](AthleticAssistantDocfile.pdf)
 
 ---
