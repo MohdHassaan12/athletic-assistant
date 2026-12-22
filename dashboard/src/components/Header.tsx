@@ -3,9 +3,9 @@
  */
 
 import Link from 'next/link';
-import { Activity, LayoutDashboard, ScanLine } from 'lucide-react';
+import { Activity, LayoutDashboard, MessageCircle, ScanLine } from 'lucide-react';
 
-type Page = 'dashboard' | 'workout';
+type Page = 'dashboard' | 'workout' | 'coach';
 
 export default function Header({ count, active = 'dashboard' }: { count: number; active?: Page }) {
   const link = (page: Page) => ({
@@ -29,7 +29,7 @@ export default function Header({ count, active = 'dashboard' }: { count: number;
         </div>
       </div>
 
-      <nav style={{ display: 'flex', gap: '2rem' }}>
+      <nav style={{ display: 'flex', gap: '1rem 2rem', flexWrap: 'wrap' }}>
         <Link href="/" style={link('dashboard')}>
           <LayoutDashboard size={20} />
           <span>Dashboard</span>
@@ -37,6 +37,10 @@ export default function Header({ count, active = 'dashboard' }: { count: number;
         <Link href="/workout" style={link('workout')}>
           <ScanLine size={20} />
           <span>AI Form Coach</span>
+        </Link>
+        <Link href="/coach" style={link('coach')}>
+          <MessageCircle size={20} />
+          <span>AI Chat Coach</span>
         </Link>
       </nav>
     </header>
