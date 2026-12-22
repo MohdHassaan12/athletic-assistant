@@ -14,6 +14,7 @@
 #define SESSION_LOG_PATH  "logs/fitness_sessions.log"
 #define XR_TELEMETRY_PATH "logs/xr_telemetry.log"
 #define WORKOUT_LOG_PATH  "logs/workout_sessions.log"  /* written by the AI form coach */
+#define COACH_PLAN_PATH   "logs/coach_plan.txt"        /* written by the AI chat coach */
 #define MAX_HISTORY_ROWS  20   /* rows shown in the history viewer */
 
 /* ── Session record written to log ───────────────────────────────── */
@@ -44,6 +45,9 @@ void logger_print_history(void);
  * next set based on the most recent one.
  */
 void logger_print_workouts(void);
+
+/** Print the plan last applied in the web dashboard's AI chat coach. */
+void logger_print_coach_plan(void);
 
 /** Fill timestamp field with current local time (ISO-8601). */
 void logger_timestamp(char *buf, int buf_size);

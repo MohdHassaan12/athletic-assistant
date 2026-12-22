@@ -23,6 +23,8 @@
 
 **New: AI Form Coach.** A webcam plus a deep-learning pose-estimation model (MediaPipe Pose Landmarker) count your reps, score your form and coach you by voice, with an augmented-reality HUD drawn over the live video. Everything runs locally in the browser. See [docs/AI_FORM_COACH.md](docs/AI_FORM_COACH.md).
 
+**New: AI Chat Coach.** Chat with a coach that reads your logged workouts and adjusts your diet and training plan. It works offline for common questions, and uses Claude for free-form chat if you add an API key. See [docs/AI_CHAT_COACH.md](docs/AI_CHAT_COACH.md).
+
 ---
 
 ## 🧩 Architectural Design
@@ -38,6 +40,9 @@ graph TD
     G --> H[AI Form Coach + AR HUD]
     H --> E
     E --> I[Web Command Center]
+    E --> J[AI Chat Coach]
+    J --> K[(Coach plan)]
+    K --> A
     
     subgraph Core Engine
         B1[BMI/BMR]
@@ -55,6 +60,7 @@ graph TD
 | Feature | Description |
 |---------|------------|
 | 🤖 **AI Form Coach** | Computer-vision rep counting and form scoring for squats, push-ups and curls, from any webcam. |
+| 💬 **AI Chat Coach** | Reads your logs, answers questions and suggests diet and workout changes you can apply or undo. |
 | 🕶️ **AR Workout HUD** | Live skeleton, joint-angle ring, depth gauge and rep panel overlaid on the camera feed, plus voice coaching. |
 | 🕶️ **XR Abstraction** | Architected with `xr_interface.h` for future AR/VR workout overlays. |
 | 📊 **Session Persistence** | Automatic CSV logging of every session for long-term progress tracking. |

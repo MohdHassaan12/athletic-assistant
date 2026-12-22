@@ -212,3 +212,24 @@ void logger_print_workouts(void)
                last->form, target);
     }
 }
+
+/* ─────────────────────────────────────────────────────────────────
+   AI chat coach plan (written by dashboard/ → /coach page)
+   ───────────────────────────────────────────────────────────────── */
+
+void logger_print_coach_plan(void)
+{
+    FILE *fp = fopen(COACH_PLAN_PATH, "r");
+    if (!fp) {
+        printf("  " YELLOW "No coach plan yet." RESET "\n\n");
+        printf("  Chat with the coach in the web dashboard and apply a change:\n");
+        printf("    " CYAN "cd dashboard && npm run dev" RESET "   then open " CYAN "http://localhost:3000/coach" RESET "\n");
+        return;
+    }
+
+    char line[512];
+    printf("  " BOLD UNDERLINE "AI CHAT COACH: YOUR CURRENT PLAN" RESET "\n\n");
+    while (fgets(line, sizeof(line), fp))
+        printf("  %s", line);
+    fclose(fp);
+}
