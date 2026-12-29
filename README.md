@@ -1,6 +1,5 @@
 <div align="center">
 
-<img src="assets/branding/logo.png" alt="Athletic Assistant logo" width="96">
 
 # Athletic Assistant XR
 
