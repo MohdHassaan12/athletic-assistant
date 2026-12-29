@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI pose model + MediaPipe runtime, fetched/copied on npm install
+/public/mediapipe/
+/public/models/

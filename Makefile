@@ -1,62 +1,48 @@
-# ─────────────────────────────────────────────────────────────────
-# Makefile — Athletic Assistant: Fitness Automation System XR
-# ─────────────────────────────────────────────────────────────────
-# Usage:
-#   make          → standard CLI build
-#   make xr       → build with XR stub telemetry visible
-#   make run      → build + run (CLI)
-#   make logs     → create logs directory
-#   make clean    → remove compiled artifacts
-# ─────────────────────────────────────────────────────────────────
+# Athletic Assistant XR
+#
+#   make            build the C app
+#   make run        build and start the C app
+#   make xr         build with the XR_ENABLED flag (stubs only, no headset support)
+#   make install    install the dashboard's dependencies
+#   make dashboard  start the web dashboard on http://localhost:3000
+#   make test       build the C app and run the dashboard unit tests
+#   make clean      remove compiled files (your logs are kept)
+#
+# Run these from the project root: the C app and the dashboard share logs/.
 
-CC       = gcc
-CFLAGS   = -Wall -Wextra -std=c11 -Iinclude
-LDFLAGS  = -lm
-SRC_DIR  = src
-BIN_DIR  = bin
-LOG_DIR  = logs
-TARGET   = $(BIN_DIR)/athletic_assistant_xr
+CFLAGS  ?= -Wall -Wextra
+FLAGS    = -std=c11 -Icore/include $(DEFS)
+LDLIBS   = -lm
 
-SRCS = $(SRC_DIR)/main.c            \
-       $(SRC_DIR)/bmi_bmr.c         \
-       $(SRC_DIR)/weight_plan.c     \
-       $(SRC_DIR)/stamina.c         \
-       $(SRC_DIR)/diet_plan.c       \
-       $(SRC_DIR)/exercise_plan.c   \
-       $(SRC_DIR)/xr_interface.c    \
-       $(SRC_DIR)/data_logger.c
+TARGET   = bin/athletic_assistant_xr
+SRCS     = $(wildcard core/src/*.c)
+HEADERS  = $(wildcard core/include/*.h)
 
-HEADERS = include/athletic_assistant.h \
-          include/xr_interface.h       \
-          include/data_logger.h
+.PHONY: all xr run install dashboard test clean
 
-.PHONY: all xr run logs clean
+all: $(TARGET)
 
-all: logs $(BIN_DIR) $(TARGET)
-
-xr: CFLAGS += -DXR_ENABLED
-xr: all
-	@echo "  XR stubs active — watch logs/xr_telemetry.log"
-
-$(BIN_DIR):
-	mkdir -p $(BIN_DIR)
-
-logs:
-	mkdir -p $(LOG_DIR)
+xr:
+	$(MAKE) -B all DEFS=-DXR_ENABLED
+	@echo "  Built with XR_ENABLED. Stub calls are traced in logs/xr_telemetry.log"
 
 $(TARGET): $(SRCS) $(HEADERS)
-	$(CC) $(CFLAGS) $(SRCS) $(LDFLAGS) -o $(TARGET)
-	@echo ""
-	@echo "  ✓ Build successful → $(TARGET)"
-	@echo "  Run with: make run"
-	@echo ""
+	@mkdir -p bin logs
+	$(CC) $(FLAGS) $(CFLAGS) $(SRCS) $(LDLIBS) -o $@
+	@echo "  Build successful: $@ (start it with: make run)"
 
 run: all
-	@echo ""
-	@echo "  ─── Starting Athletic Assistant XR ───"
-	@echo ""
+	@mkdir -p logs
 	./$(TARGET)
 
+install:
+	cd dashboard && npm install
+
+dashboard:
+	cd dashboard && npm run dev
+
+test: all
+	cd dashboard && npm test
+
 clean:
-	rm -rf $(BIN_DIR)
-	@echo "  ✓ Cleaned build artifacts."
+	rm -rf bin
