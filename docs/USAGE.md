@@ -1,91 +1,68 @@
-# Athletic Assistant XR — User Manual & Build Guide
+# User manual and build guide
 
-## 🛠️ System Requirements
+How to build, run and use every part of Athletic Assistant XR. New here? Start with the [quick start](../README.md#quick-start).
 
-- **Compiler:** GCC (recommended) or Clang.
-- **Standards:** C11 or higher.
-- **Build Tool:** GNU Make.
-- **Platform:** Works on macOS, Linux, and Windows (via WSL or MinGW).
+## Requirements
 
----
+| Part | Needs |
+|------|-------|
+| C app | A C11 compiler (GCC or Clang) and `make`, on macOS or Linux. On Windows, use WSL. |
+| Web dashboard | Node.js 22 or newer, and a modern browser |
+| AI Form Coach | A webcam |
+| Claude mode of the AI Chat Coach | Optional: an Anthropic API key |
 
-## ⚙️ Build Instructions
+## Commands
 
-The project uses a structured `Makefile` for multi-file compilation.
+Run these from the project root. The C app and the dashboard share the `logs/` folder, so starting the C app from another folder would put its data where the dashboard can't see it.
 
-### 1. Standard Build
-Compiles all core modules and the XR abstraction layer in **Stub Mode**.
-```bash
-make
-```
+| Command | What it does |
+|---------|--------------|
+| `make` | Builds the C app into `bin/` |
+| `make run` | Builds and starts the C app |
+| `make install` | Installs the dashboard, including the AI pose model |
+| `make dashboard` | Starts the dashboard on <http://localhost:3000> |
+| `make test` | Builds the C app and runs the dashboard unit tests |
+| `make xr` | Builds with the `XR_ENABLED` flag. The XR functions are still stubs. |
+| `make clean` | Removes compiled files. Your logs are kept. |
 
-### 2. XR Telemetry Build
-Enables the `-DXR_ENABLED` flag. This allows you to monitor the XR abstraction layer calls in `logs/xr_telemetry.log` during a terminal session.
-```bash
-make xr
-```
+## The C app
 
-### 3. Cleanup
-Removes all compiled binaries and object files.
-```bash
-make clean
-```
+Enter your profile once, then pick from the menu:
 
----
+| Key | Screen |
+|-----|--------|
+| `b` | BMI and BMR |
+| `w` | Weight plan |
+| `s` | Stamina and VO₂ max estimate from a 1 km run |
+| `d` | Diet plan |
+| `e` | Exercise plan and weekly schedule |
+| `v` | Workouts recorded by the AI Form Coach |
+| `c` | Plan saved by the AI Chat Coach |
+| `h` | Session history |
+| `q` | Save and quit |
 
-## 🚀 Running the System
+Use **`q`** to leave, because that is when your session is saved. Type numbers where numbers are asked for, since the app does not check for other input yet.
 
-After building, launch the executable:
-```bash
-make run
-```
+## The dashboard
 
----
+| Page | What it does |
+|------|--------------|
+| `/` | Charts of your sessions and workouts |
+| `/workout` | [AI Form Coach](AI_FORM_COACH.md): pick an exercise, press **Start** and allow camera access |
+| `/coach` | [AI Chat Coach](AI_CHAT_COACH.md): ask questions and adjust your plan |
 
-## 📂 Project Organization
+## Where your data is kept
 
-- **`src/`**: All C source files (Modular architecture).
-- **`include/`**: Header files (`athletic_assistant.h`, `xr_interface.h`).
-- **`bin/`**: Target directory for compiled binaries.
-- **`docs/`**: Scientific algorithms and usage manuals.
-- **`logs/`**: CSV session logs and XR telemetry data.
-- **`assets/`**: Media and branding assets.
+Everything is stored in `logs/`, which Git ignores, so your data is never committed.
 
----
+| File | Written by | Contents |
+|------|------------|----------|
+| `fitness_sessions.log` | C app | One CSV row per session: BMI, BMR, stamina, calories |
+| `workout_sessions.log` | AI Form Coach | One CSV row per set: reps, form score, duration, main form issue |
+| `coach_state.json` | AI Chat Coach | Plan, chat and undo history |
+| `coach_plan.txt` | AI Chat Coach | The applied plan, shown by the C app |
+| `xr_telemetry.log` | C app | Trace of calls to the XR stubs |
 
-## 📊 Data & Persistence
+## Adding a real XR SDK
 
-The system automatically persists your fitness data:
-
-1. **`logs/fitness_sessions.log`**: A CSV file containing every session's metrics (Timestamp, BMI, BMR, Stamina, XR Mode).
-2. **`logs/xr_telemetry.log`**: A trace of all calls to the XR abstraction layer (viewable in real-time if `make xr` was used).
-
-3. **`logs/workout_sessions.log`**: AI Form Coach workouts (exercise, reps, partial reps, form score, duration, estimated kcal, main form issue). These are written by the web dashboard.
-
-You can view your history within the app by selecting the **`[h] Session History`** option in the main menu, and AI workouts with **`[v] AI Form Coach Workouts`**.
-
----
-
-## 🤖 AI Form Coach (computer vision)
-
-```bash
-cd dashboard
-npm install
-npm run dev
-# open http://localhost:3000/workout and allow camera access
-```
-
-Pick Squat, Push-up or Bicep Curl and press **Start**. See [AI_FORM_COACH.md](AI_FORM_COACH.md) for how it works and [DEMO.md](DEMO.md) for a presentation walkthrough.
-
----
-
-## 🛡️ Future XR Integration
-
-To integrate a real XR SDK (like OpenXR):
-1. Locate `src/xr_interface.c`.
-2. Replace the `xr_log()` stubs with your hardware-specific SDK calls.
-3. Link the necessary libraries in the `Makefile`.
-
----
-
-*Precision Engineered by the Athletic Assistant Team.*
+The XR layer defines an interface but does not drive a headset yet. To connect one, replace the `xr_log()` stubs in `core/src/xr_interface.c` with calls to your SDK (OpenXR, for example), then link its libraries in the `Makefile`.

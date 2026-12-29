@@ -1,12 +1,21 @@
+# C build output
 bin/
-logs/
 *.o
 *.d
-.DS_Store
+
+# Local user data: session logs, workouts, coach plan
+logs/
+*.log
+
+# Node / Next.js
 node_modules/
 .next/
 out/
 build/
-.env*
-*.log
 
+# Secrets
+.env*
+!.env.example
+
+# OS files
+.DS_Store

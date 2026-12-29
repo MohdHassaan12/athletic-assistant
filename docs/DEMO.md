@@ -12,7 +12,7 @@ make
 cd dashboard
 npm install
 npm run fetch-model     # only if install could not download the model
-npm test                # optional: 12 tests should pass
+npm test                # optional: all tests should pass
 ```
 
 The model and runtime are served locally, so the demo works without internet once installed.

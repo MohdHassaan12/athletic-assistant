@@ -39,7 +39,7 @@ graph LR
 | `dashboard/src/components/LiveWorkout.tsx` | Camera, model loading, frame loop, voice, recording and saving. |
 | `dashboard/src/app/api/workouts/route.ts` | Validates and appends workouts to the CSV log. |
 | `dashboard/src/components/WorkoutSection.tsx` | Progress charts and coaching insight on the main dashboard. |
-| `src/data_logger.c` → `logger_print_workouts()` | Shows AI workouts and a next-set tip in the terminal app. |
+| `core/src/data_logger.c` → `logger_print_workouts()` | Shows AI workouts and a next-set tip in the terminal app. |
 
 ---
 
@@ -96,5 +96,5 @@ MET values used: squat 5.0, push-up 8.0, curl 3.5. These are rough approximation
 
 ```bash
 cd dashboard
-npm test          # 12 unit tests for the rep counter and form checks (Node 22+)
+npm test          # rep counter, form checks and chat coach (Node 22+)
 ```

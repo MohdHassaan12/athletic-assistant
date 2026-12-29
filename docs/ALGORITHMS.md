@@ -25,10 +25,10 @@ The system maps this value to a relative scale (10–45) for visual representati
 
 ## 2. Basal Metabolic Rate (BMR)
 
-Calculated using the **Harris-Benedict Equation (Revised)**.
+Calculated using the **original Harris-Benedict equation**, with rounded coefficients (see `core/src/bmi_bmr.c`).
 
-- **Male:** `66.5 + (13.75 × W) + (5.003 × H) - (6.775 × A)`
-- **Female:** `655.1 + (9.563 × W) + (1.850 × H) - (4.676 × A)`
+- **Male:** `66 + (13.75 × W) + (5.0 × H) - (6.75 × A)`
+- **Female:** `655 + (9.56 × W) + (1.85 × H) - (4.68 × A)`
 
 *`W`=kg, `H`=cm, `A`=years.*
 
@@ -41,6 +41,8 @@ The system provides a **VO₂ max approximation** inferred from 1 km run perform
 ```
 VO2max ≈ 100.5 - (0.7 × time_min) - (0.08 × age)
 ```
+
+*This is a project heuristic, not a validated formula. Run time has only a small effect on the result, so treat it as a rough indication.*
 
 *Note: In XR-enabled mode, this is designed to be replaced by a 12-minute Cooper Test or real-time HR sensor integration.*
 

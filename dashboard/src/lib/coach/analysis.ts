@@ -38,7 +38,7 @@ export interface Progress {
 
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 
-/** Same progression rules as the coaching tip in src/data_logger.c, plus a layoff rule. */
+/** Same progression rules as the coaching tip in core/src/data_logger.c, plus a layoff rule. */
 export function nextTarget(reps: number, form: number, partialShare: number, daysSince: number) {
   const clamp = (n: number) => Math.min(25, Math.max(3, Math.round(n)));
   if (daysSince > 14)

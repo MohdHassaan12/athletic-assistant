@@ -1,7 +1,7 @@
 /*
  * Athletic Assistant XR — Coach Catalogue
  * The foods and exercises the coach may use. The nutrition values are the
- * same 30 items as src/diet_plan.c, so the numbers in a plan always come from
+ * same 30 items as core/src/diet_plan.c, so the numbers in a plan always come from
  * this table and never from the language model.
  */
 

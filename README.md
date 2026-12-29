@@ -1,133 +1,122 @@
 <div align="center">
 
-<img src="assets/Logo.png" alt="Athletic Assistant XR Logo" width="120"/>
+<img src="assets/branding/logo.png" alt="Athletic Assistant logo" width="96">
 
-# ⚡ ATHLETIC ASSISTANT XR
+# Athletic Assistant XR
 
-### *Fitness Automation System — Architected for the Future*
+**A fitness coach that watches your form, tracks your progress and adapts your plan.**
 
-[![Language](https://img.shields.io/badge/Language-C%20(C11)-00599C?style=for-the-badge&logo=c)](https://en.wikipedia.org/wiki/C_(programming_language))
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey?style=for-the-badge)]()
-[![Build](https://img.shields.io/badge/Build-Makefile-4CAF50?style=for-the-badge)]()
-[![XR](https://img.shields.io/badge/XR-Ready-9C27B0?style=for-the-badge)]()
+A C fitness engine, a web dashboard and two AI coaches that share the same data.
 
-> *"Empowering human performance through modular automation and spatial computing readiness."*
+[![CI](https://github.com/MohdHassaan12/athletic-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/MohdHassaan12/athletic-assistant/actions/workflows/ci.yml)
+![C11](https://img.shields.io/badge/C11-00599C?logo=c&logoColor=white)
+![Next.js 14](https://img.shields.io/badge/Next.js_14-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Pose-0097A7)
+
+[Quick start](#quick-start) · [Features](#features) · [How it works](#how-it-works) · [Docs](docs/README.md)
+
+<img src="assets/screenshots/form-coach.jpg" alt="AI Form Coach drawing a skeleton, knee angle and rep counter over an athlete" width="820">
 
 </div>
 
----
+## Features
 
-## 🚀 Vision: Fitness Automation System XR
+| | |
+|---|---|
+| **🎥 AI Form Coach** | Counts squats, push-ups and curls through your webcam, scores each rep and tells you what to fix, out loud. Video stays on your computer. |
+| **💬 AI Chat Coach** | Reads your logs and suggests changes to your meals and training. Nothing is saved until you press **Apply**. Works free and offline, or with Claude if you add an API key. |
+| **📊 Web dashboard** | Charts your BMI, stamina, reps and form score over time. |
+| **⚙️ C fitness engine** | A terminal app for BMI, BMR, stamina, weight goals, diet plans from a 30-item food table, and a 7-day workout schedule. |
 
-**Athletic Assistant XR** is more than a fitness tracker; it is a modular automation system built in **C**. It features a robust core for health metrics, a dynamic diet planning engine, and a dedicated **XR Abstraction Layer** designed for future integration with spatial computing platforms (OpenXR/WebXR).
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/dashboard.png" alt="Dashboard with stats and workout charts"></td>
+    <td width="50%"><img src="assets/screenshots/chat-coach.png" alt="Chat coach suggesting plan changes with an Apply button"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Dashboard</b></td>
+    <td align="center"><b>AI Chat Coach</b></td>
+  </tr>
+</table>
 
-**New: AI Form Coach.** A webcam plus a deep-learning pose-estimation model (MediaPipe Pose Landmarker) count your reps, score your form and coach you by voice, with an augmented-reality HUD drawn over the live video. Everything runs locally in the browser. See [docs/AI_FORM_COACH.md](docs/AI_FORM_COACH.md).
+<sub>Screenshots use sample data, and the form coach is shown on a still photo.</sub>
 
-**New: AI Chat Coach.** Chat with a coach that reads your logged workouts and adjusts your diet and training plan. It works offline for common questions, and uses Claude for free-form chat if you add an API key. See [docs/AI_CHAT_COACH.md](docs/AI_CHAT_COACH.md).
+## Quick start
 
----
+You need a C compiler, `make` and [Node.js 22+](https://nodejs.org). On Windows, use WSL.
 
-## 🧩 Architectural Design
+```bash
+git clone https://github.com/MohdHassaan12/athletic-assistant.git
+cd athletic-assistant
 
-```mermaid
-graph TD
-    A[CLI Presentation Layer] --> B[Core Computation Engine]
-    A --> C[Data & Session Layer]
-    B --> D[XR Abstraction Layer]
-    C --> E[(Session Logs / CSV)]
-    D --> F[XR Telemetry / Stubs]
-    W[Webcam] --> G[Pose Landmarker DL model]
-    G --> H[AI Form Coach + AR HUD]
-    H --> E
-    E --> I[Web Command Center]
-    E --> J[AI Chat Coach]
-    J --> K[(Coach plan)]
-    K --> A
-    
-    subgraph Core Engine
-        B1[BMI/BMR]
-        B2[Weight Plan]
-        B3[Stamina/VO2Max]
-        B4[Diet Engine]
-        B5[Exercise Planner]
-    end
+make run          # 1. Create your profile in the C app, then press q to save
+
+make install      # 2. Install the dashboard (first time only)
+make dashboard    # 3. Open http://localhost:3000
 ```
 
----
+| Open | To |
+|------|----|
+| [localhost:3000](http://localhost:3000) | See your progress |
+| [localhost:3000/workout](http://localhost:3000/workout) | Train with the AI Form Coach |
+| [localhost:3000/coach](http://localhost:3000/coach) | Talk to the AI Chat Coach |
 
-## ✨ Advanced Features
+**Want free-form chat with Claude?** Copy `dashboard/.env.example` to `dashboard/.env.local` and add your Anthropic API key. The [chat coach guide](docs/AI_CHAT_COACH.md) covers cost, privacy and settings.
 
-| Feature | Description |
-|---------|------------|
-| 🤖 **AI Form Coach** | Computer-vision rep counting and form scoring for squats, push-ups and curls, from any webcam. |
-| 💬 **AI Chat Coach** | Reads your logs, answers questions and suggests diet and workout changes you can apply or undo. |
-| 🕶️ **AR Workout HUD** | Live skeleton, joint-angle ring, depth gauge and rep panel overlaid on the camera feed, plus voice coaching. |
-| 🕶️ **XR Abstraction** | Architected with `xr_interface.h` for future AR/VR workout overlays. |
-| 📊 **Session Persistence** | Automatic CSV logging of every session for long-term progress tracking. |
-| 🧮 **Visual Metrics** | Real-time ASCII gauges for BMI and Stamina zones. |
-| 🫀 **VO₂ Max Analysis** | Scientific approximation of aerobic capacity with age-group norms. |
-| 🥗 **Nutrition Engine** | 30nd-item food database with precise macro-nutrient splitting. |
-| 📅 **7-Day Scheduler** | Complete weekly workout programming with sets, reps, and recovery. |
+## How it works
 
----
+Every part reads and writes the same `logs/` folder on your computer, so a set you do on camera shows up in the dashboard, the chat coach and the terminal.
 
-## 👥 Project Team
+```mermaid
+flowchart LR
+    CAM([Webcam]) --> FORM[AI Form Coach<br/>pose model + rep counter]
+    CLI[C fitness engine] <--> LOGS[(logs/)]
+    FORM --> LOGS
+    LOGS --> DASH[Web dashboard]
+    LOGS <--> CHAT[AI Chat Coach<br/>built-in or Claude]
+```
+
+## Project structure
+
+```
+athletic-assistant/
+├── core/                 C fitness engine
+│   ├── include/          Headers
+│   └── src/              BMI, diet, exercise, stamina, logging, XR stubs
+├── dashboard/            Next.js web app
+│   ├── src/app/          Pages and API routes
+│   ├── src/components/   React components
+│   ├── src/lib/pose/     Rep counting, form checks, AR overlay
+│   ├── src/lib/coach/    Plan engine and chat coaches
+│   └── tests/            Unit tests
+├── docs/                 Guides, formulas and project specification
+├── assets/               Logo, screenshots and media
+├── .github/workflows/    Automated build and tests
+└── Makefile              One place to build, run and test everything
+```
+
+## Development
+
+```bash
+make test       # build the C app and run the unit tests
+make clean      # remove compiled files (your logs are kept)
+```
+
+GitHub Actions builds the C app on Linux and macOS, and tests, lints and builds the dashboard on every pull request.
+
+## Current limits
+
+- The form coach has been tested on simulated movement and a still photo, not yet on a real person training. Rep counting may need tuning.
+- The chat coach's Claude mode has been tested against a simulated API only.
+- The XR layer is an interface with stubs. It does not support a headset yet.
+- Calories, form scores and plans are estimates, **not medical advice**.
+
+## Team
 
 | Name | Role |
 |------|------|
 | **Md Hassan** | Lead Developer |
 | **Ayyan Eqbal** | Systems Architect |
 | **Intekhab Ahmad** | Data Engineer |
-| **Adeeeb Asif** | Documentation & QA |
-
----
-
-## 🛠️ Getting Started
-
-### Prerequisites
-- GCC or any C11-compatible compiler
-- `make`
-
-### Installation & Build
-
-```bash
-# Standard Build
-make
-
-# Build with XR Telemetry Enabled
-make xr
-
-# Run the CLI system
-make run
-```
-
-### 🖥️ Web Command Center XR
-Launch the premium visual dashboard to track your trends:
-```bash
-cd dashboard
-npm install       # first time only; also downloads the AI pose model
-npm run dev
-# Open http://localhost:3000            → dashboard
-# Open http://localhost:3000/workout    → AI Form Coach (allow camera access)
-```
-
-The C app's **`[v]`** menu option shows the workouts recorded by the AI Form Coach, with a tip for your next set.
-
----
-
-## 📚 Documentation
-
-- 📖 [User Manual & Build Guide](docs/USAGE.md)
-- 📐 [Scientific Algorithm Reference](docs/ALGORITHMS.md)
-- 🤖 [AI Form Coach: computer vision and AR](docs/AI_FORM_COACH.md)
-- 🎬 [Demo Guide](docs/DEMO.md)
-- 📦 [Original Project Specification](AthleticAssistantDocfile.pdf)
-
----
-
-<div align="center">
-
-**Athletic Assistant XR — Professional Series**  
-*Precision Engineering for Human Potential*
-
-</div>
+| **Adeeb Asif** | Documentation & QA |

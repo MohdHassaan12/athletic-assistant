@@ -21,7 +21,7 @@ Meals need your BMR. Run the C app once (`make run`), enter your profile and cho
 | **Built-in** (default) | Nothing. Works offline. | Understands common requests: progress, today's session, meals, "adjust my plan", goals, vegetarian or vegan, allergies, sore joints, training days, calories, protein and form tips. |
 | **Claude AI** | A paid Anthropic API key | Free-form conversation about the same data, in your own words. |
 
-To turn on Claude, create `dashboard/.env.local` and restart the dashboard. Git ignores this file, so the key is not committed.
+To turn on Claude, copy `dashboard/.env.example` to `dashboard/.env.local`, add your key and restart the dashboard. Git ignores this file, so the key is not committed.
 
 ```
 ANTHROPIC_API_KEY=your-key
@@ -62,7 +62,7 @@ Both coaches use the same plan engine. Claude can only propose a change. The eng
 |------|------|
 | `dashboard/src/lib/coach/analysis.ts` | Turns the logs into progress, form trends and next targets. |
 | `dashboard/src/lib/coach/plan.ts` | Builds plans, applies changes and checks the limits. |
-| `dashboard/src/lib/coach/catalog.ts` | The 30 foods from `src/diet_plan.c`, plus the exercises. |
+| `dashboard/src/lib/coach/catalog.ts` | The 30 foods from `core/src/diet_plan.c`, plus the exercises. |
 | `dashboard/src/lib/coach/localCoach.ts` | Built-in coach. |
 | `dashboard/src/lib/coach/claudeCoach.ts` | Claude coach and its two tools. |
 | `dashboard/src/lib/coach/store.ts` | Loads the logs, saves plans, chat and undo history. |

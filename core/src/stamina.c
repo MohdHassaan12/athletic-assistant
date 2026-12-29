@@ -6,10 +6,8 @@
  * Stamina Formula:
  *   Stamina = 0.8 × (220 − age) + 0.2 × (weight / time_min) − 3
  *
- * VO₂ max approximation (Cooper/Rockport-inspired simplified):
- *   VO2max ≈ 132.853 − (0.769 × weight_lb) − (0.3877 × age)
- *            + (6.315 if male) − (3.2649 × time_min) − (0.1565 × HR)
- *   (HR not available in CLI — we use a reasonable estimate from stamina)
+ * VO₂ max approximation (project heuristic, not a validated formula):
+ *   VO2max ≈ 100.5 − (0.7 × time_min) − (0.08 × age)
  */
 
 #include <stdio.h>
